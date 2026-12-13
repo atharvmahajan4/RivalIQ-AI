@@ -1,60 +1,280 @@
-# RivalIQ AI | Global competitive intelligence
 
-An authenticated research workspace for discovering companies, comparing competitors and generating source-linked intelligence. Built as a placement portfolio project, not a certified commercial research service. No fabricated runtime datasets.
+# RivalIQ AI
 
-## Features
-- Global LEI registry discovery; web evidence search with provider fallback.
-- Competitor classification, SWOT, business model and evidence coverage scoring.
-- SEC XBRL financial extraction, historical FX normalization, pricing and review analysis.
-- Nine specialized asynchronous workers with dependency orchestration, persistent jobs, telemetry and partial failure handling.
-- Evidence verification, semantic retrieval and multilingual RAG; optional PostgreSQL/pgvector and Redis.
-- Private research workspaces, watchlists, monitoring, alerts, strategy hypotheses and PDF/XLSX/CSV exports.
+### Multi-Agent AI Competitive Intelligence Platform
 
-## Quick start (Windows PowerShell)
-```powershell
-py -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-Copy-Item .env.example .env
-notepad .env
-.venv\Scripts\python.exe -m uvicorn app.main:app --env-file .env
-```
-Set `ALLOW_SIGNUP=1` in the local `.env` for initial account creation. Open http://127.0.0.1:8000. Add Gemini and Tavily keys privately for live research; Brave is optional. Never commit `.env`. Disable signup after creating your account. Linux/macOS: use `python3`, `cp`, and `.venv/bin/python` instead. Local HTTP only: `COOKIE_SECURE=0`.
+An evidence-driven competitive intelligence platform that transforms public market data into actionable business insights using AI agents, live search, semantic retrieval and cloud infrastructure.
 
-## Architecture
+[Live Application](https://rivaliq-ai.onrender.com) |
+[GitHub Repository](https://github.com/atharvmahajan4/RivalIQ-AI)
+
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-blue)
+![Redis](https://img.shields.io/badge/Redis-Cache-red)
+![Docker](https://img.shields.io/badge/Docker-Containerized-blue)
+![Tests](https://img.shields.io/badge/Tests-85%20Passed-brightgreen)
+![Deployment](https://img.shields.io/badge/Deployment-Live-brightgreen)
+
+## Project Overview
+
+RivalIQ AI is a cloud-deployed research workspace designed to help users discover companies, analyze competitors, explore market opportunities and generate evidence-linked strategic insights.
+
+The platform combines multiple AI agents, real-world information providers, persistent research jobs and retrieval-augmented generation within an authenticated workspace.
+
+## Key Features
+
+- Nine specialized AI agents
+- Live company and competitor research
+- Evidence-linked SWOT analysis
+- Financial and market intelligence
+- Competitor relevance scoring
+- AI-assisted claim verification
+- Retrieval-Augmented Generation (RAG)
+- Semantic evidence search
+- Multilingual knowledge assistant
+- AI-powered Strategy Studio
+- Watchlists and competitive alerts
+- Persistent research history
+- PDF, XLSX and CSV exports
+- Multi-user authentication
+- Database-backed API usage controls
+- Automatic provider retries and model fallback
+- Redis-backed search caching
+
+## System Architecture
+
 ```mermaid
 flowchart TD
- UI[Native HTML CSS JS workspace] --> API[FastAPI session and tenant controls]
- API --> Q[Persistent SQL queue]
- Q --> O[Async dependency orchestrator]
- O --> A[Company / competitor / finance / news / pricing / sentiment workers]
- A --> V[Verification and strategy workers]
- V --> R[Report worker]
- A --> P[Public registries, search, SEC and Gemini]
- API --> DB[(SQLite or PostgreSQL)]
- O --> DB
- DB --> K[Evidence retrieval / pgvector]
- K --> UI
- O --> C[(Optional Redis cache)]
+    U[User] --> UI[HTML CSS JavaScript]
+    UI --> API[FastAPI Backend]
+    API --> AUTH[Authentication and Tenant Controls]
+    API --> Q[Persistent Job Queue]
+    Q --> O[Multi-Agent Orchestrator]
+
+    O --> A[Company Discovery]
+    O --> B[Competitor Intelligence]
+    O --> C[Financial Analysis]
+    O --> D[News Intelligence]
+    O --> E[Pricing Analysis]
+    O --> F[Sentiment Analysis]
+
+    A --> V[Evidence Verification]
+    B --> V
+    C --> V
+    D --> V
+    E --> V
+    F --> V
+
+    V --> S[Strategy Agent]
+    S --> R[Report Agent]
+
+    O --> P[External Data Providers]
+    P --> G[Google Gemini]
+    P --> T[Tavily Search]
+    P --> SEC[SEC EDGAR]
+    P --> L[Global LEI Registry]
+
+    API --> DB[(Neon PostgreSQL)]
+    O --> DB
+    DB --> PG[pgvector]
+    PG --> RAG[RAG Knowledge Assistant]
+    RAG --> UI
+    O --> REDIS[(Upstash Redis)]
 ```
-See [deployment guide](docs/DEPLOYMENT.md), [interview notes](docs/INTERVIEW.md), and [development history](docs/DEVELOPMENT_HISTORY.md) (historical descriptions are superseded by this README).
 
-## Tests and verification
-```sh
-python -m pip install pytest
-python -m pytest -q
-node --check web/app.js
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, FastAPI |
+| AI | Google Gemini |
+| Live Search | Tavily |
+| Financial Data | SEC EDGAR |
+| Company Discovery | Global LEI Registry |
+| ORM | SQLAlchemy |
+| Cloud Database | Neon PostgreSQL |
+| Vector Search | pgvector |
+| Cache | Upstash Redis |
+| Local Database | SQLite |
+| Containerization | Docker |
+| Cloud Hosting | Render |
+| Version Control | Git and GitHub |
+| Testing | Pytest |
+
+## Multi-Agent Workflow
+
+| Agent | Responsibility |
+|---|---|
+| Company Discovery | Identifies companies and business context |
+| Competitor Intelligence | Discovers and compares competitors |
+| Financial Analysis | Extracts supported financial information |
+| News Intelligence | Collects relevant news evidence |
+| Pricing Analysis | Examines available pricing information |
+| Sentiment Analysis | Analyzes available review evidence |
+| Verification | Checks claims against supporting sources |
+| Strategy | Generates evidence-linked strategic hypotheses |
+| Report | Consolidates research findings |
+
+## Cloud Infrastructure
+
+The application is deployed using:
+
+- Render: Docker-based application hosting
+- Neon: Persistent PostgreSQL database
+- pgvector: Semantic retrieval
+- Upstash: Redis search caching
+- GitHub: Source control and automatic deployment
+
+The cloud services are configured in the Singapore region.
+
+## Reliability Engineering
+
+The platform incorporates:
+
+- Bounded exponential-backoff retries
+- Gemini model fallback
+- Invalid JSON response detection
+- Controlled JSON recovery attempts
+- Provider error logging
+- Daily API request budgets
+- Persistent research jobs
+- Partial failure handling
+- Tenant-specific research isolation
+- Redis caching
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/atharvmahajan4/RivalIQ-AI.git
+cd RivalIQ-AI
 ```
-A local browser smoke script and opt-in live provider check are included. Local HTTP health endpoint was checked successfully; Chromium navigation was blocked by the execution environment. Cloud integration, Docker image build, actual provider requests, external security audit and public deployment are not verified. Existing tests use controlled fixtures, not real provider calls. Previous local benchmark is in `benchmarks/results.json` (Level 9 sequential empty SQLite tests, not cloud performance).
 
-## Limitations
-One application worker only. Running jobs interrupted by crashes require explicit restart; scheduled monitoring requires an awake server. API request caps are not dollar caps. LEI and SEC datasets do not cover every company. AI evidence and verification use snippets and cannot guarantee truth. No email verification, MFA or password recovery. Native JS frontend, not React. Tenant filtering is application-level, not PostgreSQL RLS. Do not publish sensitive or proprietary data. Review and verify live integrations before CV claims.
+Create a virtual environment:
 
-## v1.0.1 hotfix
-See [HOTFIX.md](HOTFIX.md) for changes and verification limitations. Existing databases and environment files are retained by the separate Windows update package.
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-## v1.0.2 reliability update
-See [RELIABILITY.md](RELIABILITY.md) for bounded Gemini fallback, manual checkpoint recovery and selective retries. Existing credentials and database are retained.
+Install dependencies:
 
-## v1.0.3 verification update
+```bash
+python -m pip install -r requirements.txt
+```
 
-See [VERIFICATION_FIX.md](VERIFICATION_FIX.md) for the structured response parser, claim checkpoints, evidence deduplication, and Windows retest instructions.
+Create the local environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Configure your own API credentials in `.env`.
+
+Never commit API keys or database credentials.
+
+For initial local registration, configure:
+
+```env
+ALLOW_SIGNUP=1
+COOKIE_SECURE=0
+```
+
+Start the application:
+
+```bash
+python -m uvicorn app.main:app --env-file .env
+```
+
+Open:
+
+http://127.0.0.1:8000
+
+## Automated Testing
+
+Install the testing dependencies:
+
+```bash
+python -m pip install pytest pytest-asyncio
+```
+
+Run the test suite:
+
+```bash
+python -m pytest -q --tb=short --import-mode=importlib
+```
+
+Latest recorded local test results:
+
+| Metric | Result |
+|---|---|
+| Tests passed | 85 |
+| Tests failed | 0 |
+| Warnings | 1 |
+| Success rate | 100% |
+
+These results represent the existing automated test suite, not a guarantee of production reliability.
+
+## Stability Update
+
+Recent improvements include:
+
+- Fixed Strategy Studio function naming conflict
+- Improved Gemini JSON response handling
+- Added bounded invalid-response recovery
+- Increased competitive analysis output allowance
+- Added provider diagnostic logging
+- Improved search cache retention
+
+## Security
+
+- Environment-based credential management
+- Password-based authentication
+- Secure production cookies
+- Application-level tenant isolation
+- Authentication rate limits
+- Per-user and global provider budgets
+
+## Known Limitations
+
+- Free hosting may experience cold starts.
+- External API availability and quotas affect research.
+- AI-generated insights require human verification.
+- Financial and company registry coverage varies.
+- Monitoring requires an active server.
+- Email verification, MFA and password recovery are not implemented.
+- Production-scale load testing and independent security auditing remain pending.
+- Research findings are informational and not professional investment advice.
+
+## Future Roadmap
+
+- Email verification and password recovery
+- Multi-user load testing
+- Provider-specific quota management
+- Improved operational monitoring
+- Distributed background workers
+- Additional financial data integrations
+- Advanced research dashboards
+
+## Documentation
+
+- [Deployment Guide](docs/DEPLOYMENT.md)
+- [Interview Notes](docs/INTERVIEW.md)
+- [Development History](docs/DEVELOPMENT_HISTORY.md)
+- [Reliability Improvements](RELIABILITY.md)
+- [Verification Improvements](VERIFICATION_FIX.md)
+
+## Developer
+
+**Atharv Mahajan**
+
+Engineering Student | Cloud Computing | AI Applications
+
+GitHub: https://github.com/atharvmahajan4
+
+## Disclaimer
+
+RivalIQ AI is an educational and engineering portfolio project. It uses publicly available information and AI-assisted analysis. It is not a certified commercial intelligence or financial advisory service.
