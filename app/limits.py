@@ -18,7 +18,7 @@ def reserve():
     if engine is None:return
     from sqlalchemy.dialects.sqlite import insert as si
     from sqlalchemy.dialects.postgresql import insert as pi
-    day=datetime.now(timezone.utc).date().isoformat();limit=max(1,int(os.getenv('DAILY_PROVIDER_REQUEST_LIMIT','200')))
+    day=datetime.now(timezone.utc).date().isoformat();limit=max(1,int(os.getenv('DAILY_PROVIDER_REQUEST_LIMIT','300')))
     with engine.begin() as c:
         stmt=(pi if engine.dialect.name=='postgresql' else si)(counters).values(day=day,count=0);c.execute(stmt.on_conflict_do_nothing(index_elements=['day']))
         r=c.execute(update(counters).where(counters.c.day==day,counters.c.count<limit).values(count=counters.c.count+1))
@@ -51,7 +51,7 @@ async def cached(provider,query,topic,fetch):
     try:
         rows=await fetch()
         if redis and rows:
-            try:await redis.set(key,json.dumps(rows),ex=300)
+            try:await redis.set(key,json.dumps(rows),ex=3600)
             except Exception:pass
         return rows
     finally:
