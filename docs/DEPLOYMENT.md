@@ -1,0 +1,15 @@
+# Deployment checklist
+
+Use a single same-origin FastAPI service serving the frontend, so no separate Vercel deployment or cross-origin cookie configuration is needed. Render blueprint is supplied as a starting point, not an executed deployment. Check current plan availability and provider charges before provisioning. Free instances can sleep and monitoring stops while asleep. Use external persistent PostgreSQL; do not rely on the ephemeral container SQLite file.
+
+1. Create a private GitHub repository named `rivaliq-ai`. From the extracted project root, run `git init`, `git add .`, `git commit -m "RivalIQ AI v1.0 deployment candidate"`, `git branch -M main`, `git remote add origin YOUR_REPOSITORY_URL`, `git push -u origin main`. Verify no `.env`, keys or database files are tracked.
+2. Create managed PostgreSQL (for example Supabase), enable the vector extension and obtain a direct or session-pool connection URL with SSL. Set `DATABASE_URL` to a psycopg-compatible URL, including `sslmode=require` if supported. Back up existing data before startup schema changes; legacy unowned records remain quarantined.
+3. On Render connect the repository and use `render.yaml` or create a Docker web service manually. Set secrets in the dashboard, not Git. Set `COOKIE_SECURE=1`, `ENABLE_PGVECTOR=1`, `ALLOW_SIGNUP=0`, `ENABLE_MONITORING=0`. Set `REDIS_URL` only if a compatible Redis service is available (use TLS where required). Do not scale beyond one worker or replica. Configure provider billing caps independently.
+4. Temporarily enable signup only for initial setup, create a private account and close signup. For recruiter access, provision a separate account with a small quota; do not share your personal credentials. No public shared write account recommended. For open registration, add email verification and abuse protection first.
+5. Check HTTPS `/healthz`, signup/login/logout, cross-account isolation, company search, actual research, all agents, financial reporting, embeddings, exports and Redis. Check database persistence after restart. Keep auto monitoring disabled on free sleeping service. Revoke credentials immediately if exposed.
+
+## Local Docker integration
+Copy `.env.example` to `.env`, set a randomly generated URL-safe `POSTGRES_PASSWORD` (letters/numbers), add keys if needed, and run `docker compose up --build`. PostgreSQL and Redis remain on the internal Docker network. Browse localhost:8000. `docker compose down` retains the DB volume; `down -v` destroys it. Docker was not available in the build environment.
+
+## Verification scripts
+`python -m pip install playwright` and `python -m playwright install chromium`, start local server with signup enabled and an isolated DB, then `python scripts/browser_smoke.py`. For billable live calls, set `RUN_LIVE_CHECK=1` and run `python -m scripts.live_check`. Do not run these on production without permission. Review source accuracy manually. Optional Redis check via `redis-cli` or provider console; verify pgvector extension and HNSW index via PostgreSQL console. No live credentials are bundled.

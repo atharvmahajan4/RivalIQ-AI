@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: rivaliq-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: COOKIE_SECURE
+        value: '1'
+      - key: ALLOW_SIGNUP
+        value: '0'
+      - key: ENABLE_PGVECTOR
+        value: '1'
+      - key: ENABLE_MONITORING
+        value: '0'
+      - key: DAILY_PROVIDER_REQUEST_LIMIT
+        value: '100'
+      - key: USER_DAILY_PROVIDER_LIMIT
+        value: '40'

@@ -1,0 +1,21 @@
+{
+  "method": "sequential FastAPI TestClient, empty SQLite database, 5 warmups per endpoint, no external network",
+  "python": "3.13.5",
+  "results": {
+    "/api/status": {
+      "requests": 100,
+      "median_ms": 4.988,
+      "p95_ms": 8.17
+    },
+    "/api/reports": {
+      "requests": 100,
+      "median_ms": 4.539,
+      "p95_ms": 6.101
+    },
+    "/api/executive": {
+      "requests": 100,
+      "median_ms": 7.413,
+      "p95_ms": 10.988
+    }
+  }
+}
